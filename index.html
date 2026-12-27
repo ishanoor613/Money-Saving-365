@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>365-Day Money Saving Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Manrope, 'Segoe UI', sans-serif; background: #f5f7f6; color: #15231d; line-height: 1.5; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+
+#splash { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; transition: opacity .5s, visibility .5s; }
+#splash.hidden { opacity: 0; visibility: hidden; }
+.logo { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #0f3d2e; color: #fff; font-size: .85rem; font-weight: 800; }
+#splash .logo { width: 72px; height: 72px; border-radius: 20px; font-size: 1.6rem; margin-bottom: 16px; }
+.name { font-size: 1.5rem; font-weight: 800; }
+.tag, .label, dt { font-size: .85rem; color: #63756c; }
+.loader { width: 140px; height: 4px; margin-top: 24px; background: #e3eae6; border-radius: 2px; overflow: hidden; }
+.loader span { display: block; height: 100%; background: #1d7a55; animation: load 1.2s ease forwards; }
+@keyframes load { from { width: 0; } to { width: 100%; } }
+
+nav { position: relative; overflow: hidden; min-height: 240px; padding: 40px 16px 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #0b2e22, #1d7a55); color: #fff; font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 800; line-height: 1.15; border-radius: 0 0 32px 32px; }
+nav::before, nav::after { position: absolute; border-radius: 50%; border: 22px solid #f2c75c26; }
+nav::before { content: ""; width: 220px; height: 220px; top: -90px; left: -60px; }
+nav::after { content: ""; width: 180px; height: 180px; bottom: -80px; right: -40px; }
+nav { text-shadow: 0 2px 12px #0005; }
+nav { background: radial-gradient(circle at 50% 0, #ffffff24, transparent 60%), linear-gradient(135deg, #0b2e22, #1d7a55); box-shadow: inset 0 -5px 0 #f2c75c; }
+
+header.wrap { position: relative; margin-top: -64px; padding-top: 0; padding-bottom: 0; }
+header .card { box-shadow: 0 14px 36px #0b2e2226; }
+.card { background: #fff; border: 1px solid #e0e7e3; border-radius: 14px; padding: 24px; }
+.summary { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+h1 { font-size: 1.15rem; font-weight: 800; margin-bottom: 20px; }
+.total { font-size: clamp(2rem, 8vw, 3.2rem); font-weight: 800; color: #0f3d2e; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.percent { font-size: 1.5rem; font-weight: 800; color: #1d7a55; }
+.progress { height: 10px; margin: 16px 0; background: #e8efeb; border-radius: 5px; overflow: hidden; }
+#progressBar { height: 100%; width: 0; background: #1d7a55; transition: width .3s; }
+.stats { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+dd { font-size: 1.1rem; font-weight: 600; }
+
+.hint { color: #51635b; font-size: .9rem; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; }
+.day-box { height: 56px; font: inherit; font-weight: 600; color: #15231d; background: #fff; border: 2px solid #c8e6d4; border-radius: 8px; cursor: pointer; }
+.day-box:hover { border-color: #8fcaa9; background: #f0f9f4; }
+.day-box.done { background: #1d7a55; border-color: #c8e6d4; color: #fff; }
+.day-box.done::after { content: "✓"; display: block; font-size: .8rem; line-height: 1; }
+:focus-visible { outline: 3px solid #e0a82e; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+
+</head>
+<body>
+  <div id="splash">
+    <div class="logo">Rs</div>
+    <p class="name">Money Saving</p>
+    <p class="tag">365-Day Challenge</p>
+    <div class="loader"><span></span></div>
+  </div>
+
+  <nav>Money Saving Goal</nav>
+
+  <header class="wrap">
+    <div class="card">
+      <div class="summary">
+        <div>
+          <h1>365-Day Saving Challenge</h1>
+          <p class="label">Total saved</p>
+          <p class="total" id="totalSaved">PKR 0</p>
+          <p class="label">Goal: PKR 66,795</p>
+        </div>
+        <p class="percent" id="progressPercent">0%</p>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <dl class="stats">
+        <div><dt>Days completed</dt><dd id="daysDone">0 / 365</dd></div>
+        <div><dt>Remaining</dt><dd id="remaining">PKR 66,795</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="hint">Select a day when you have saved its amount. Save your Money and the money will save you...</p>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script>
+    const TOTAL_DAYS = 365;
+const TOTAL_GOAL = (TOTAL_DAYS * (TOTAL_DAYS + 1)) / 2; // 66,795
+const STORAGE_KEY = 'money_saving_365_days';
+
+const splash = document.getElementById('splash');
+const grid = document.getElementById('grid');
+const daysDoneEl = document.getElementById('daysDone');
+const totalSavedEl = document.getElementById('totalSaved');
+const remainingEl = document.getElementById('remaining');
+const progressPercentEl = document.getElementById('progressPercent');
+const progressBar = document.getElementById('progressBar');
+
+// Splash screen disappears after 2.5 seconds
+setTimeout(() => {
+  splash.classList.add('hidden');
+}, 1200);
+
+// Load saved data
+let completedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+function formatMoney(amount) {
+  return `PKR ${amount.toLocaleString()}`;
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedDays]));
+}
+
+function updateStats() {
+  let saved = 0;
+  completedDays.forEach(day => saved += day);
+  const remaining = TOTAL_GOAL - saved;
+  const percent = ((saved / TOTAL_GOAL) * 100).toFixed(1);
+
+  daysDoneEl.textContent = `${completedDays.size} / ${TOTAL_DAYS}`;
+  totalSavedEl.textContent = formatMoney(saved);
+  remainingEl.textContent = formatMoney(remaining);
+  progressPercentEl.textContent = `${percent}%`;
+  progressBar.style.width = `${percent}%`;
+}
+
+function renderGrid() {
+  grid.innerHTML = '';
+  for (let day = 1; day <= TOTAL_DAYS; day++) {
+    const box = document.createElement('button');
+    box.className = 'day-box' + (completedDays.has(day) ? ' done' : '');
+    box.type = 'button';
+    box.textContent = day;
+    box.setAttribute('aria-pressed', completedDays.has(day));
+    box.title = `Save ${formatMoney(day)}`;
+
+    box.addEventListener('click', () => {
+      if (completedDays.has(day)) {
+        completedDays.delete(day);
+        box.classList.remove('done');
+      } else {
+        completedDays.add(day);
+        box.classList.add('done');
+      }
+      box.setAttribute('aria-pressed', completedDays.has(day));
+      saveData();
+      updateStats();
+    });
+
+    grid.appendChild(box);
+  }
+}
+
+updateStats();
+renderGrid();
+
+  </script>
+</body>
+</html>
